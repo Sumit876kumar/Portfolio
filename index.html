@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sumit Kumar — Full-Stack Web Developer | Software Development Associate</title>
+  <meta name="description" content="Sumit Kumar | Web Developer | Crafting scalable, high-performance, and conversion-focused web solutions using PHP, MySQL, and modern frontend technologies.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR2gIIQp/aG3g8iS9gW/U4V7E0aQjH552D8A4K0yA/1h6G2rG2P0H2V7B2w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+  /* --- DARK THEME COLOR PALETTE --- */
+  :root{
+    --bg: #101827; /* Dark Background */
+    --card: #1f293b; /* Slightly lighter card background */
+    --text: #ffffff; /* White text for contrast */
+    --muted: #a0aec0; /* Light gray for secondary text */
+    --accent: #4c80f1; /* Primary Blue (Main Accent) */
+    --accent-hover: #6a9cff; /* Lighter Blue for hover */
+    --dark: #ffffff; /* Main headings/strong text */
+    --border-color: #2d3748; /* Darker border for separation */
+    --skill-pill-bg: #323e52; /* Skill pill background */
+  }
+  
+  /* Reset and Base Styles */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter', system-ui, sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:var(--accent);text-decoration:none;transition:color 0.3s}
+  a:hover{color:var(--accent-hover)}
+  img{max-width:100%;display:block}
+  
+  /* Layout and General Components */
+  .container{max-width:1100px;margin:0 auto;padding:28px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--border-color);}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#2a6df4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+  
+  /* Desktop Navigation */
+  nav.desktop-nav{display:flex;gap:18px;align-items:center}
+  nav.desktop-nav a{padding:8px 10px;border-radius:8px;font-size:15px;color:var(--muted);transition:color 0.3s, background-color 0.3s;font-weight:500;}
+  nav.desktop-nav a:hover{color:var(--text);background-color:rgba(76, 128, 241, 0.1);}
+  nav.desktop-nav a.primary{border:1px solid var(--accent);color:var(--accent);font-weight:600;}
+  nav.desktop-nav a.primary:hover{background:var(--accent);color:var(--text);border-color:var(--accent-hover);}
+
+  /* Mobile Menu Button */
+  .mobile-menu-button{display:none;cursor:pointer;font-size:1.5rem;color:var(--accent);}
+
+  /* Hero Section */
+  .hero{display:flex;gap:40px;align-items:center;padding:70px 0 50px 0;flex-wrap:wrap}
+  .hero-left{flex:1;min-width:280px}
+  .hero h1{font-size:2.8rem;margin-bottom:16px;color:var(--dark);line-height:1.2;font-weight:800;}
+  .hero p.lead{margin-bottom:30px;color:var(--muted);line-height:1.8;font-size:1.1rem;}
+  .cta{display:inline-block;padding:12px 28px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;transition:background 0.3s, transform 0.2s}
+  .cta:hover{background:var(--accent-hover);transform:translateY(-2px);}
+  .secondary{margin-left:15px;padding:12px 28px;border-radius:12px;border:1px solid var(--border-color);color:var(--accent-hover);font-weight:600;transition:border-color 0.3s, background-color 0.3s}
+  .secondary:hover{border-color:var(--accent);background-color:var(--card);}
+  .hero-right{width:360px;background:var(--card);border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:1px solid var(--border-color);}
+  .hero-right h3{color:var(--text);border-bottom:1px dashed var(--border-color);padding-bottom:10px;margin-bottom:15px;}
+  .hero-right .stat{flex:1;text-align:center;padding:15px;background:var(--bg);border-radius:12px;border:1px solid var(--border-color);}
+  .hero-right .stat div:first-child{font-weight:700; font-size:1.8rem;color:var(--accent-hover);}
+  .hero-right .stat div:last-child{font-size:13px;color:var(--muted);margin-top:5px;}
+  .skill-pill{display:inline-block;background:var(--skill-pill-bg);padding:7px 14px;border-radius:999px;margin:8px 8px 0 0;font-size:14px;color:var(--accent-hover);font-weight:500;border:1px solid rgba(76, 128, 241, 0.3);}
+
+  /* Sections */
+  section{padding:90px 0}
+  .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;flex-wrap:wrap;border-left:4px solid var(--accent-hover);padding-left:18px;line-height:1.2;}
+  .section-title h2{font-size:2rem;color:var(--dark);font-weight:700;}
+  .note{font-weight:500;color:var(--muted);display:flex;align-items:center;}
+
+  /* About Section Refinement */
+  #about .details-box{padding:25px;border-left:4px solid var(--accent);background:var(--card);border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.15);}
+  #about .details-box h4{color:var(--accent-hover);margin-bottom:15px;font-size:1.2rem;}
+  #about .details-box a{color:var(--accent-hover);font-weight:500;}
+  #about .details-box .social-links a{color:var(--muted);transition:color 0.3s;margin-right:20px;}
+  #about .details-box .social-links a:hover{color:var(--accent);}
+
+  /* Service Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+  .card{background:var(--card);padding:30px;border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,0.2);transition:transform 0.3s;border:1px solid var(--border-color);}
+  .card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+  .card h3{color:var(--accent-hover);margin-bottom:12px;font-size:1.4rem;display:flex;align-items:center;}
+  .card h3 i{margin-right:10px;}
+  .card p{color:var(--muted);line-height:1.7;font-size:1rem}
+
+  /* Projects Section */
+  .projects-section{text-align:center;background-color:#141f30;padding:90px 0;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);}
+  .projects-section h2{color:var(--accent-hover);font-size:2.4rem;margin-bottom:15px;}
+  .projects-intro{color:var(--muted);margin-bottom:60px;font-size:1.1rem;max-width:700px;margin-left:auto;margin-right:auto}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1000px;margin:0 auto}
+  .project-card{background:var(--card);border-radius:16px;padding:30px;box-shadow:0 8px 30px rgba(0,0,0,0.25);transition:all 0.3s ease;border-top:4px solid var(--accent)}
+  .project-card:hover{transform:translateY(-8px);box-shadow:0 15px 45px rgba(0,0,0,0.4);}
+  .project-card h3{color:var(--text);font-size:1.5rem;margin-bottom:10px}
+  .project-card p{color:var(--muted);font-size:1rem;margin-bottom:20px;line-height:1.7}
+  .project-tech{font-size:13px;color:var(--muted);margin-top:10px;margin-bottom:25px;display:block;font-weight:500;}
+  .project-btn{background:var(--accent);color:#fff;text-decoration:none;padding:10px 20px;border-radius:10px;transition:background 0.3s, transform 0.2s;font-weight:600}
+  .project-btn:hover{background:var(--accent-hover);transform:translateY(-1px);}
+
+  /* Contact Section */
+  .contact-section{text-align:center;padding:90px 0;}
+  .contact-container h2{color:var(--dark);font-size:2.4rem;margin-bottom:15px}
+  .contact-container p{color:var(--muted);font-size:1.1rem;margin-bottom:60px}
+  .contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:40px}
+  .info-box{background:var(--card);border:1px solid var(--border-color);box-shadow:0 6px 20px rgba(0,0,0,0.15);border-radius:18px;padding:35px 40px;width:320px;transition:transform 0.3s ease,box-shadow 0.3s ease}
+  .info-box:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,0.3);}
+  .info-box i{font-size:3rem;color:var(--accent);margin-bottom:20px}
+  .info-box h3{color:var(--text);margin-bottom:8px;font-size:1.2rem}
+  .info-box a{color:var(--accent-hover);font-weight:600;font-size:1.1rem}
+  .info-box a:hover{text-decoration:underline}
+
+  /* Footer */
+  footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--border-color);margin-top:90px}
+
+  /* --- MOBILE MENU STYLES --- */
+  .mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%);
+  }
+
+  .mobile-nav-overlay.active {
+    display: flex;
+    transform: translateX(0);
+  }
+
+  .mobile-nav-overlay a {
+    font-size: 1.8rem;
+    padding: 15px 0;
+    color: var(--text);
+    font-weight: 600;
+    width: 80%;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .mobile-nav-overlay a.primary {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+
+  .close-button {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  /* --- RESPONSIVE ADJUSTMENTS --- */
+  @media (max-width:1024px){
+      .hero-right{width:100%;margin-top:30px}
+      .hero{flex-direction:column;align-items:flex-start}
+      #about{display: flex; flex-direction: column;}
+      .project-card{text-align:left}
+      .section-title{padding-left:15px}
+  }
+
+  @media (max-width:768px){
+      nav.desktop-nav{display:none} /* Hide desktop navigation */
+      .mobile-menu-button{display:block} /* Show mobile menu button */
+      .hero h1{font-size: 2.5rem;}
+      section{padding: 60px 0;} /* Reduce vertical padding */
+      .section-title h2{font-size: 1.8rem;}
+      
+  }
+
+  @media (max-width:600px){
+    .info-box{width:100%}
+    .container{padding:20px}
+    .hero h1{font-size:1.8rem}
+    .hero p.lead{font-size:1rem;}
+    /* Stack CTA buttons for better tap targets */
+    .cta{display:block; width:100%; text-align:center;}
+    .secondary{margin-left:0;margin-top:15px;display:block; width:100%; text-align:center;}
+    .projects-grid{gap:25px}
+    .section-title h2{font-size:1.6rem}
+    /* Smaller skill pills on tiny screens */
+    .skill-pill{font-size:13px; padding: 5px 10px;}
+  }
+  @media (max-width:1024px){
+  #about > div{
+    display: grid !important;
+    grid-template-columns: 1fr !important; 
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SK</div>
+        <div>
+          <div style="font-weight:700; color:var(--text);">Sumit Kumar</div>
+          <div style="font-size:12px;color:var(--muted)">Full-Stack Web Developer</div>
+        </div>
+      </div>
+      
+      <nav class="desktop-nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact" class="primary">Contact</a>
+      </nav>
+      <div class="mobile-menu-button" id="menu-button">
+          <i class="fas fa-bars"></i>
+      </div>
+    </header>
+    
+    <div class="mobile-nav-overlay" id="mobile-menu">
+        <span class="close-button" id="close-button">&times;</span>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#contact" class="primary mobile-nav-link">Contact</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Building Scalable, High-Performance Web Solutions.</h1>
+        <p class="lead">I specialize in crafting full-stack, conversion-focused web applications as a Software Development Associate. My expertise lies in delivering reliable infrastructure using PHP, MySQL, HTML, CSS, and JavaScript.</p>
+        <a class="cta" href="#contact">Start a Project Now</a>
+        <a class="secondary" href="#projects">Explore My Work <i class="fas fa-arrow-right" style="font-size:10px; margin-left:5px;"></i></a>
+        <div style="margin-top:30px;">
+          <span class="skill-pill">PHP</span>
+          <span class="skill-pill">MySQL</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">HTML5/CSS3</span>
+          <span class="skill-pill">Responsive Design</span>
+          <span class="skill-pill">API Integration</span>
+        </div>
+      </div>
+      <aside class="hero-right">
+        <h3><i class="fas fa-chart-line" style="margin-right:8px; color:var(--accent);"></i> Professional Snapshot</h3>
+        <p style="color:var(--muted);font-size:14px; margin-bottom:20px;">Actively seeking new freelance projects and full-time SDA roles. Based in India with remote flexibility.</p>
+        <div style="display:flex;gap:15px; margin-bottom:20px;">
+          <div class="stat">
+            <div>1+</div>
+            <div>Years Experience</div>
+          </div>
+          <div class="stat">
+            <div>5+</div>
+            <div>Successful Deployments</div>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <a href="#contact" style="display:inline-block;padding:12px 20px;border-radius:10px;border:1px dashed var(--accent);font-size:14px; color:var(--accent-hover); background:rgba(76, 128, 241, 0.1);font-weight:600;">Schedule a Quick Consultation <i class="fas fa-calendar-alt" style="font-size:10px; margin-left:5px;"></i></a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-title"><h2>About Me & My Core Philosophy</h2><div class="note"><i class="fas fa-map-marker-alt" style="margin-right:8px;"></i> India • Remote Available</div></div>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start">
+        <div>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:20px;font-size:1.05rem;">Hi — I'm Sumit Kumar. My professional focus as a Software Development Associate is on engineering robust, accessible, and ultra-fast web assets. I specialize in the classic full-stack environment, focusing on clean, maintainable code that directly contributes to a client's bottom line.</p>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:20px;font-size:1.05rem;">My approach is comprehensive: from initial design conceptualization and frontend implementation (HTML/CSS/JS) to developing scalable back-end APIs, integrating databases (MySQL), and managing deployment. I rigorously prioritize performance metrics, security, and exceptional user experiences.</p>
+          <p style="color:var(--muted);line-height:1.8;font-size:1.05rem;">I view technology as a direct tool for business growth. Whether it’s building a lead-capturing website or a complex data dashboard, my goal is always to deliver measurable results and long-term value through reliable, modern infrastructure.</p>
+        </div>
+        <div class="details-box">
+          <h4><i class="fas fa-address-card" style="margin-right:10px;"></i> Professional Contact</h4>
+          <div style="color:var(--muted);font-size:1rem; margin-top:20px;">
+            <strong style="color:var(--text);">Email:</strong> <a href="mailto:sumitkumar63385@gmail.com">sumitkumar63385@gmail.com</a>
+          </div>
+          <div style="color:var(--muted);font-size:1rem;margin-top:10px">
+            <strong style="color:var(--text);">Phone:</strong> <a href="tel:+919471723373">+91 9471723373</a>
+          </div>
+          <div style="margin-top:25px; border-top:1px solid var(--border-color); padding-top:20px;" class="social-links">
+             <a href="https://www.linkedin.com/in/sumit-kumar-94bab425a/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+             <a href="https://github.com/Sumit876kumar/Website-Projects.git" target="_blank" title="GitHub"><i class="fab fa-github fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <h2><i class="fas fa-flask" style="margin-right:12px;"></i> Case Studies & Production Deployments</h2>
+        <p class="projects-intro">I transform complex requirements into functional, optimized web experiences. Each project is engineered for speed, reliability, and tangible business outcomes.</p>
+        <div class="projects-grid">
+          <div class="project-card">
+            <h3>An Aspirant (Educational Portal)</h3>
+            <p>A self-hosted, content-management and learning platform designed to scale educational resources to a large user base. Focus on SEO, fast content delivery, and custom user management.</p>
+            <span class="project-tech">Tech Stack: Custom PHP Backend, MySQL, Pure JavaScript, HTML5/CSS3.</span>
+            <a href="https://anaspirant.co.in" target="_blank" class="project-btn">View Live Project <i class="fas fa-external-link-alt" style="margin-left:5px; font-size:10px;"></i></a>
+          </div>
+          
+          <div class="project-card">
+            <h3>Dhani Finances (Loan Management Platform)</h3>
+            <p>Developed a secure, user-facing loan and finance tracking portal. Handled sensitive data processing, created a robust admin dashboard, and integrated external APIs for seamless service provision.</p>
+            <span class="project-tech">Tech Stack: PHP, Secure MySQL Database Design, API Integration, Custom UI/UX.</span>
+            <a href="https://dhaniloansfinances.online" target="_blank" class="project-btn">View Live Project <i class="fas fa-external-link-alt" style="margin-left:5px; font-size:10px;"></i></a>
+          </div>
+          
+          <div class="project-card">
+            <h3>Kerala Lottery (Real-Time Data Access)</h3>
+            <p>A high-traffic public portal for checking and accessing real-time lottery results. Engineered for extreme low latency, optimized database queries, and guaranteed uptime during peak announcement times.</p>
+            <span class="project-tech">Tech Stack: PHP Scripting, Cache Optimization, HTML/CSS for Speed.</span>
+            <a href="https://lotterycheck.keralalotterys.com/" target="_blank" class="project-btn">View Live Project <i class="fas fa-external-link-alt" style="margin-left:5px; font-size:10px;"></i></a>
+          </div>
+
+          <div class="project-card">
+            <h3>Janaushadi (Integrated API Portal)</h3>
+            <p>A specialized portal focusing on efficient data retrieval and structured presentation, showcasing expertise in consuming and securely handling external JSON and RESTful APIs for dynamic content delivery.</p>
+            <span class="project-tech">Tech Stack: PHP, External API Handlers, Dynamic Content Generation.</span>
+            <a href="https://janaushadi.keralalotterys.com/" target="_blank" class="project-btn">View Live Project <i class="fas fa-external-link-alt" style="margin-left:5px; font-size:10px;"></i></a>
+          </div>
+          
+          <div class="project-card">
+            <h3>Freelancing Job (Micro-Job Portal)</h3>
+            <p>A fully responsive freelancing and micro-job portal designed for easy job applications, seamless workflow management, and a user-focused interface. Built for speed and high user engagement.</p>
+            <span class="project-tech">Tech Stack: PHP, MySQL, Custom Admin Panel, SEO Optimized UI.</span>
+            <a href="https://freelancingjob.in/" target="_blank" class="project-btn">View Live Project <i class="fas fa-external-link-alt" style="margin-left:5px; font-size:10px;"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-title"><h2>Specialized Full-Stack Offerings</h2><div class="note" style="color:var(--accent);">Solutions for tangible growth</div></div>
+      <div class="cards">
+        <div class="card">
+            <h3><i class="fas fa-globe-americas"></i> Custom Business Websites</h3>
+            <p>Develop high-converting, SEO-friendly websites from scratch, tailored precisely to your business requirements. Focus on lead capture, accessibility, and stellar mobile performance.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-database"></i> Secure Web Apps & Dashboards</h3>
+            <p>Build secure administration panels, powerful data visualization tools, and small-to-mid-scale SaaS applications using robust PHP and MySQL for reliable data management and custom functionality.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-rocket"></i> Optimization & Maintenance</h3>
+            <p>Provide comprehensive website auditing, performance optimization (speed improvements, Core Web Vitals), security hardening, and ongoing maintenance with reliable backup and support packages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="contact-container">
+        <h2>Ready to Deploy a Solution? Let's Connect.</h2>
+        <p>I am available for both immediate freelance engagements and long-term roles. Reach out via your preferred method below to discuss your project.</p>
+        <div class="contact-info">
+          <div class="info-box">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Call or Message</h3>
+            <a href="tel:+919471723373">+91 9471723373</a>
+          </div>
+          <div class="info-box">
+            <i class="fas fa-envelope"></i>
+            <h3>Send a Direct Email</h3>
+            <a href="mailto:sumitkumar63385@gmail.com">sumitkumar63385@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Sumit Kumar — Full-Stack Web Developer | Engineered for Performance with PHP, MySQL, and Modern Frontend Code.</p>
+    </footer>
+  </div>
+  <script>
+  // --- MOBILE MENU JAVASCRIPT ---
+  const menuButton = document.getElementById('menu-button');
+  const closeButton = document.getElementById('close-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function toggleMenu() {
+    mobileMenu.classList.toggle('active');
+    // Prevents scrolling of the background content when the menu is open
+    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+  }
+
+  menuButton.addEventListener('click', toggleMenu);
+  closeButton.addEventListener('click', toggleMenu);
+  
+  // Close menu when a link is clicked
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('active')) {
+            toggleMenu();
+        }
+    });
+  });
+
+  // --- SMOOTH SCROLL & INTERSECTION OBSERVER ---
+  
+  // Smooth scroll implementation
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const targetElement = document.querySelector(a.getAttribute('href'));
+      if(targetElement){
+        e.preventDefault();
+        const offset = 80; 
+        const targetPosition = targetElement.offsetTop - offset;
+        window.scrollTo({
+          top: targetPosition,
+          behavior:'smooth'
+        });
+      }
+    });
+  });
+
+  // Simple Fade-In on Scroll (Intersection Observer)
+  const observerOptions = { threshold: 0.1 };
+  const observerCallback = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+    // Ensure header/hero elements are visible immediately on load
+    document.querySelector('header').style.opacity = 1;
+    document.querySelector('.hero-left').style.opacity = 1;
+    document.querySelector('.hero-right').style.opacity = 1;
+  };
+
+  const obs = new IntersectionObserver(observerCallback, observerOptions);
+  
+  // Apply a slight initial transform for the fade-in effect
+  document.querySelectorAll('section, .card, .project-card, .hero-left, .hero-right').forEach(el => {
+    // Exclude header for immediate visibility
+    if (el.tagName.toLowerCase() !== 'header') {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity .7s ease-out, transform .7s ease-out';
+        obs.observe(el);
+    }
+  });
+  </script>
+</body>
+</html>
